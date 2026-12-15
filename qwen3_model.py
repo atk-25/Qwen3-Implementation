@@ -193,7 +193,6 @@ class Qwen3Attention(nn.Module):
 
         ### apply attention mask
         attn_mask = attention_mask(seq_len).to(hidden_states.device)  # --> (seq_len, seq_len);   True when allowed to attend
-
         attn_mask_neg_infinity = torch.where(attn_mask == False, float('-inf'), 0).to(attn_scores.dtype)  # --> (seq_len, seq_len); -inf for positions not allowed & 0 for positions allowed
         attn_scores = attn_scores + attn_mask_neg_infinity[None, None, :, :]  # --> (batch_size, num_q_heads, seq_len, seq_len);   positions not allowed are -inf, all other positions preserve their scores
 

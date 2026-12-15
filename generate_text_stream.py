@@ -82,7 +82,7 @@ def stream_tokens(model, input_token_ids, max_new_tokens, eos_token_id, stop_tok
             logits = logits[:, -1, :]  # --> (batch_size, 1, vocab_size)
             next_token = torch.argmax(logits, dim=-1, keepdim=True)  # --> (batch_size, 1, 1)
 
-            if next_token is not None and next_token in stop_token_ids:
+            if stop_token_ids is not None and next_token in stop_token_ids:
                 break
             if next_token == eos_token_id:
                 break
@@ -115,7 +115,7 @@ def qwen3_chat_stream_single_turn(model, tokenizer, prompt, system_prompt=None, 
     eos_token_id = tokenizer.eos_token_id
 
     assistant_response = ''
-    for token_id in stream_tokens(model, input_token_ids, max_new_tokens, eos_token_id, stop_token_ids=[]):
+    for token_id in stream_tokens(model, input_token_ids, max_new_tokens, eos_token_id):
         ### token_id: (batch_size=1, 1, 1)
         token_id = token_id[0]
         token = tokenizer.decode(token_id)
